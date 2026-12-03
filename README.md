@@ -117,8 +117,8 @@ flowchart LR
         LEM[("Lemmas · AAEW")]:::store
         VOC[("Vocabulary<br/>one-edit spellings")]:::store
         KG[("Knowledge graph")]:::store
-        TRN[("Published translations<br/>Allen · Faulkner · Piankoff")]:::store
-        BK[("17 Egyptology books")]:::store
+        TRN[("Published translations<br/>1,862 passages · Allen · Faulkner<br/>Piankoff · Karnak · Medinet Habu")]:::store
+        BK[("27 Egyptology books")]:::store
     end
 
     DRAFT["⑤ 📜 READING<br/>transliteration<br/>gloss translation · notes"]:::out
@@ -184,7 +184,7 @@ In the terms of the RAG survey by Gao et al. (2023), which runs from Naive to Ad
 | Part of Thoth Sphinx | RAG pattern |
 |---|---|
 | The question is a **photo**: YOLO turns it into Gardiner codes, and Claude also sees the photo itself | **Multimodal RAG** (the query is built from an image) |
-| **Retrievers:** TLA sentences (sign + transliteration n-grams), lemmas, sign spellings, 17 Egyptology books, published spell translations (Allen, Faulkner, Piankoff / Brown), a knowledge graph | **Multi-source / federated RAG** |
+| **Retrievers:** TLA sentences (sign + transliteration n-grams), lemmas, sign spellings, 27 Egyptology books, published translations (Allen, Faulkner, Piankoff / Brown, Karnak, Medinet Habu), a knowledge graph | **Multi-source / federated RAG** |
 | TLA, books and translations each combine full-text search with pgvector, fused by **reciprocal rank fusion (RRF)** | **Hybrid RAG** |
 | Cohere rerank, grouping by spell, name-variant query fusion (Unas / Unis / Wenis), small-to-big | **Advanced RAG** post-retrieval steps |
 | **Vocabulary lookup** (`lookup_signs`): codes → attested words spelled with those signs, plus spellings one edit away (a misread, missing, extra or transposed sign) with attestation counts | **Lexicon-grounded retrieval as error correction**: the retriever checks and repairs the *query* (the detector's reading), not just the answer |
@@ -209,8 +209,8 @@ PostgreSQL 16 + pgvector, in Docker.
 | **Lemmas** | 38,775 dictionary entries | transliteration or English gloss |
 | **Vocabulary** | Middle Egyptian spellings (texts dated First Intermediate Period to Second Intermediate Period), `sign_spellings` + a one-sign-deleted index | exact and one-edit lookup |
 | **Knowledge graph** | gods, pharaohs, royal names, dynasties, temples, pyramids, with links into lemmas and dated texts | entity lookup |
-| **Published translations** | Allen's Pyramid Texts, Faulkner's Coffin Texts, Piankoff's *Pyramid of Unas* | hybrid RRF + Cohere rerank, grouped by spell |
-| **Egyptology books** | 17 books, 5,107 chunks of 224–640 tokens | hybrid RRF (full text + `text-embedding-3-small`) |
+| **Published translations** | 1,862 passages: Allen's Pyramid Texts, Faulkner's Coffin Texts, Piankoff's *Pyramid of Unas*, the Great Hypostyle Hall at Karnak (OIP 142), *Medinet Habu X*, the *Birds in Ancient Egypt* catalogue | hybrid RRF + Cohere rerank, grouped by spell |
+| **Egyptology books** | 27 books, 8,062 chunks of 224–640 tokens | hybrid RRF (full text + `text-embedding-3-small`) |
 
 The same tools are also exposed as an **MCP server** (`corpus/mcp_server.py`).
 
@@ -241,7 +241,7 @@ All LLM calls go through one wrapper, `app/llm/client.py` (Anthropic SDK). It ca
 | `lookup_lemma` | reader, reviewer, reading chat | dictionary lookup by transliteration or English gloss |
 | `lookup_signs` | reader, reviewer, reading chat | attested words spelled with given signs, plus one-edit corrections |
 | `lookup_entity` | reader, reviewer, both chats, pipeline | knowledge-graph lookup |
-| `search_books` | both chats | hybrid search over 17 Egyptology books, with citations ("Book › Section › p. N") |
+| `search_books` | both chats | hybrid search over 27 Egyptology books, with citations ("Book › Section › p. N") |
 | `search_translations` | pipeline (semantic refinement) | published spell translations, reranked and grouped by spell |
 | `start_riddle_trial`, `submit_riddle_answer` | general chat | the riddle trial; answers are checked in code |
 | `create_royal_cartouche` | general chat | the reward (see section 8) |
@@ -517,8 +517,8 @@ artifacts/    ONNX model, class map, confusion matrices, trie
 ## 14. Attribution and licence
 
 - **Thesaurus Linguae Aegyptiae** (BBAW / AAEW): corpus and lemma data, CC BY-SA 4.0. Data derived from it stays under the same licence.
-- **Published translations**, used for non-commercial study: J. P. Allen, *The Ancient Egyptian Pyramid Texts*; R. O. Faulkner, *The Ancient Egyptian Coffin Texts*; A. Piankoff, *The Pyramid of Unas*, in Vincent Brown's online edition.
-- **Egyptology books:** 17 titles listed with their sources in `assets/sphinx_books_manifest.json`.
+- **Published translations**, used for non-commercial study: J. P. Allen, *The Ancient Egyptian Pyramid Texts*; R. O. Faulkner, *The Ancient Egyptian Coffin Texts*; A. Piankoff, *The Pyramid of Unas*, in Vincent Brown's online edition; P. J. Brand, R. E. Feleg and W. J. Murnane, *The Great Hypostyle Hall in the Temple of Amun at Karnak* (OIP 142); the Epigraphic Survey, *Medinet Habu X*; the *Birds in Ancient Egypt* catalogue.
+- **Egyptology books:** 27 titles listed with their sources in `assets/sphinx_books_manifest.json`.
 - **Font:** Noto Sans Egyptian Hieroglyphs (SIL Open Font License).
 - **Code:** MIT (see [`LICENSE`](LICENSE)). The Hugging Face Space is AGPL-3.0 because Ultralytics is.
 

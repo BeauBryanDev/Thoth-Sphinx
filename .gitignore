@@ -360,5 +360,5 @@ scripts/extract_unas_text.py
 frontend/.env.development
 notes.txt
 .claude
-chosen
+# chosen
 ramsses_the_II_wall.webp
