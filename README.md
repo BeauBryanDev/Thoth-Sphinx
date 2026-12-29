@@ -10,7 +10,7 @@ A vision pipeline turns a photo of a carved wall into a query. A Claude agent th
 ![YOLO11](https://img.shields.io/badge/YOLO11l-v9C-111111)
 ![Claude](https://img.shields.io/badge/Claude-Haiku%205.5%20·%20Sonnet%205.5-D97757)
 ![pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-amber)
+![License](https://img.shields.io/badge/license-PolyForm%20NC%20%2B%20AGPL--3.0-amber)
 
 <img src="horus_eyes.webp" alt="Thoth Sphinx" width="300" />
 
@@ -283,7 +283,7 @@ All LLM calls go through one wrapper, `app/llm/client.py` (Anthropic SDK). It ca
 | **The rerank score is the confidence signal, not cosine** | true match 0.80 vs unrelated control 0.41 (cosine 0.62 vs 0.58) | same |
 | **No compaction, no context editing** | conversations stay under 10K tokens; tool loops are 2–3 turns | [`reports/context_report.json`](reports/context_report.json) |
 
-Every evaluation keeps a **negative control**: a fixture with no cartouche (`glyph_wall.jpeg`, 0 cartouches found), an unrelated passage for the reranker, and simulated noise on search queries.
+Every evaluation keeps a **negative control**: a fixture with no cartouche (`glyph_wall.jpeg`, 0 cartouches found), an unrelated passage for the reranker, and simulated noise on search queries. [See Eval Dashboard](https://thoth-sphinx-dashboard.vercel.app/)
 
 ---
 
@@ -516,11 +516,42 @@ artifacts/    ONNX model, class map, confusion matrices, trie
 
 ## 14. Attribution and licence
 
-- **Thesaurus Linguae Aegyptiae** (BBAW / AAEW): corpus and lemma data, CC BY-SA 4.0. Data derived from it stays under the same licence.
+- **Thesaurus Linguae Aegyptiae** (BBAW / AAEW): corpus and lemma data, CC BY-SA 4.0. Full credit in [Data Attribution](#data-attribution).
 - **Published translations**, used for non-commercial study: J. P. Allen, *The Ancient Egyptian Pyramid Texts*; R. O. Faulkner, *The Ancient Egyptian Coffin Texts*; A. Piankoff, *The Pyramid of Unas*, in Vincent Brown's online edition; P. J. Brand, R. E. Feleg and W. J. Murnane, *The Great Hypostyle Hall in the Temple of Amun at Karnak* (OIP 142); the Epigraphic Survey, *Medinet Habu X*; the *Birds in Ancient Egypt* catalogue.
 - **Egyptology books:** 27 titles listed with their sources in `assets/sphinx_books_manifest.json`.
 - **Font:** Noto Sans Egyptian Hieroglyphs (SIL Open Font License).
-- **Code:** MIT (see [`LICENSE`](LICENSE)). The Hugging Face Space is AGPL-3.0 because Ultralytics is.
+- **Code:** noncommercial for the application, AGPL-3.0 for the rest. See [Code licence](#code-licence).
+
+### Code licence
+
+Copyright (c) 2026 Bryan David Castano.
+
+**Commercial use of the application code is not permitted.** The repository has two licences, by folder:
+
+| Path | Licence |
+|---|---|
+| `vision/`, `corpus/`, `app/`, `frontend/`, `thoth-sphinx-dashboard/` | [PolyForm Noncommercial 1.0.0](LICENSE-NONCOMMERCIAL.md): noncommercial use only |
+| All other code | [AGPL-3.0](LICENSE) |
+
+Third-party material keeps its own licence wherever it sits in the repository. The Hugging Face Space is published separately under AGPL-3.0.
+
+No commercial licence is offered. For any other use, ask the author first through [GitHub](https://github.com/BeauBryanDev).
+
+### Data Attribution
+
+Thoth-Sphinx uses data from the Thesaurus Linguae Aegyptiae (TLA):
+database snapshot, excerpt of January 2018, edited by Tonio Sebastian Richter
+and Ingelore Hafemann on behalf of the Berlin-Brandenburgische Akademie der
+Wissenschaften (BBAW), and by Hans-Werner Fischer-Elfert and Peter Dils on
+behalf of the Sächsische Akademie der Wissenschaften zu Leipzig.
+Source: https://nbn-resolving.org/urn:nbn:de:kobv:b4-opus4-29190
+
+The TLA data is licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Changes: the data was parsed, filtered and loaded into PostgreSQL.
+Data derived from it remains under CC BY-SA 4.0 and is not covered by this
+repository's code licenses. This project is not affiliated with or
+endorsed by the TLA, BBAW or SAW Leipzig.
 
 ---
 
